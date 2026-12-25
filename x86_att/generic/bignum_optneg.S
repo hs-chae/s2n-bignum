@@ -3,13 +3,13 @@
 
 // ----------------------------------------------------------------------------
 // Optionally negate, z := -x (if p nonzero) or z := x (if p zero)
-// Inputs p, x[k]; outputs function return (nonzero input) and z[k]
+// Inputs p, x[k]; outputs function return and z[k]
 //
 //    extern uint64_t bignum_optneg(uint64_t k, uint64_t *z, uint64_t p,
 //                                  const uint64_t *x);
 //
 // It is assumed that both numbers x and z have the same size k digits.
-// Returns a carry, which is equivalent to "x is nonzero".
+// Returns 1 if p is nonzero and the input bignum x is nonzero, otherwise 0.
 //
 // Standard x86-64 ABI: RDI = k, RSI = z, RDX = p, RCX = x, returns RAX
 // Microsoft x64 ABI:   RCX = k, RDX = z, R8 = p, R9 = x, returns RAX

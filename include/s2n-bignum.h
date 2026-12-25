@@ -841,7 +841,7 @@ extern void bignum_of_word (uint64_t k, uint64_t *z, uint64_t n);
 extern uint64_t bignum_optadd (uint64_t k, uint64_t *z, const uint64_t *x, uint64_t p, const uint64_t *y);
 
 // Optionally negate, z := -x (if p nonzero) or z := x (if p zero)
-// Inputs p, x[k]; outputs function return (nonzero input) and z[k]
+// Inputs p, x[k]; outputs z[k]; returns 1 if p and x are nonzero, else 0
 extern uint64_t bignum_optneg (uint64_t k, uint64_t *z, uint64_t p, const uint64_t *x);
 
 // Optionally negate modulo p_25519, z := (-x) mod p_25519 (if p nonzero) or z := x (if p zero), assuming x reduced
